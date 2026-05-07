@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two days chasing a bug. All because of a .ToList(). — ArchMindset</title>
+  <meta name="description" content="A real story, a crashed server, and the practice that would have prevented it all.">
+  <meta property="og:title" content="Two days chasing a bug. All because of a .ToList().">
+  <meta property="og:description" content="A real story, a crashed server, and the practice that would have prevented it all.">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .post-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .post-meta {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.73rem;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #0f0f0f;
+    }
+    .subtitulo {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      color: #666;
+      font-weight: 400;
+      margin-bottom: 40px;
+    }
+    .post-body p { margin: 0 0 24px 0; font-size: 1rem; }
+    .post-body hr { border: none; border-top: 1px solid #e0e0e0; margin: 40px 0; }
+    .post-body code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85em;
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #c7254e;
+    }
+    .firma-frase {
+      font-style: italic;
+      font-size: 1rem;
+      color: #333;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+    .firma-blog {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #888;
+      text-align: center;
+      margin: 0;
+    }
+    .volver {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: #3498db;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 48px;
+    }
+    .volver:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">Arch<span>Mindset</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../articles.html" class="active">Articles</a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="../../posts/post-01-dos-dias-buscando-un-bug.html">🇲🇽</a>
+        <span class="lang-sep">|</span>
+        <span class="lang-active">🇺🇸</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="post-wrap">
+    <div class="post-meta">April 2026</div>
+
+    <h1>Two days chasing a bug. All because of a <code>.ToList()</code>.</h1>
+    <p class="subtitulo">A real story, a crashed server, and the practice that would have prevented it all.</p>
+
+    <div class="post-body">
+      <p>We had been hunting for two days trying to figure out why the application kept crashing on its own.</p>
+
+      <p>The pattern was clear: restart the server, it would run fine for hours, then — without warning — memory would fill up and it would crash. There were three of us on the team. I was leading the project; I was the one who knew the business logic best. Roger was the new guy.</p>
+
+      <p>I wasn't there. The exact details I've forgotten — the sciatica I had back then, something with my son, maybe I found out the next day. What I do remember clearly is that I wasn't the one who solved it.</p>
+
+      <p>Joel stayed behind. He connected a remote debugger — something I hadn't thought to do — and found the problem in minutes.</p>
+
+      <p>Roger's code. A query that loaded every photo record into memory before filtering by ID, even though we already had the ID and only needed one record. The system handled thumbnails for the list view; full binaries only for zoom. But the query didn't know that: it fetched everything first, then searched. Every time someone opened the visit form, the entire photo table traveled into memory. Just a handful of records was enough to bring down the server.</p>
+
+      <p>Joel solved it. Overtime hours, unpaid. Well — paid in pizza.</p>
+
+      <hr>
+
+      <p>That's why I felt guilty. And I was.</p>
+
+      <p>Not because Roger had written that code — he was new, still learning. But because I was leading that project. And whoever leads is also responsible for what the team produces. Not as punishment: as a natural consequence of the role.</p>
+
+      <p>I should have reviewed his code before it reached production. I didn't.</p>
+
+      <p>I suggested to Carlos — our boss — that we implement peer review as a standard practice. He listened. But we never followed through: too much work, always urgent, always shipping. We also didn't really know how to run it properly — we had the theory, not the practice.</p>
+
+      <p>The practice came later. With SCRUM, with DevOps, with pull requests. And at another job, with another team, I started doing code reviews for real. That's when I understood what I had sensed years before, standing in front of that crashed server: a peer review would have caught that bug in thirty seconds. It was obvious. It just needed a second pair of eyes.</p>
+
+      <hr>
+
+      <p>Today that conversation sounds different.</p>
+
+      <p>With Copilot, that review that used to cost a colleague's time now takes seconds. It's not perfect — no peer is — but it's always available, doesn't have a 4pm meeting, and doesn't get annoyed if you ask the same thing twice.</p>
+
+      <p>The cost of peer review dropped to nearly zero.</p>
+
+      <p>What didn't drop is the cost of skipping it.</p>
+
+      <hr>
+
+      <p class="firma-frase">The pair doesn't cost anymore. What costs is not using it.</p>
+
+      <hr>
+
+      <p class="firma-blog">ArchMindset — software, teams, and what I learned when everything crashed.</p>
+    </div>
+
+    <a href="../articles.html" class="volver">← All articles</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 José Miguel García López</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/MiguelGaloMx" target="_blank">GitHub</a></li>
+        <li><a href="https://archmindset.substack.com" target="_blank">Substack</a></li>
+        <li><a href="https://antharasoft.com/" target="_blank">Antharasoft</a></li>
+        <li><a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

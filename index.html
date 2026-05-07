@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArchMindset — José Miguel García López</title>
+  <meta name="description" content="Software Architect y AI Systems Designer. 17 años construyendo sistemas que duran. Cofundador de Antharasoft.">
+  <meta property="og:title" content="ArchMindset — José Miguel García López">
+  <meta property="og:description" content="Software Architect y AI Systems Designer. 17 años construyendo sistemas que duran.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://archmindset.com">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      padding: 64px 0 56px;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .hero-foto {
+      flex-shrink: 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e0e0e0;
+    }
+    .hero-text h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .hero-text .subtitulo {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.95rem;
+      color: #3498db;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero-text p {
+      font-size: 0.95rem;
+      color: #444;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .hero-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #1a252f;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2c3e50; text-decoration: none; }
+    .btn-secondary {
+      border: 1px solid #d0d0d0;
+      color: #444;
+    }
+    .btn-secondary:hover { border-color: #999; color: #1a1a1a; text-decoration: none; }
+
+    /* ---- SECCIONES ---- */
+    .seccion {
+      padding: 48px 0;
+      border-top: 1px solid #e0e0e0;
+    }
+    .seccion-titulo {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #999;
+      margin-bottom: 24px;
+    }
+
+    /* ---- ANTHARASOFT ---- */
+    .antharasoft-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 28px 32px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .antharasoft-card:hover { border-color: #3498db; }
+    .antharasoft-ico {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .antharasoft-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .antharasoft-card p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .antharasoft-link {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: #3498db;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .antharasoft-link:hover { text-decoration: underline; }
+
+    /* ---- ARTÍCULOS ---- */
+    .articulo-preview {
+      margin-bottom: 36px;
+    }
+    .articulo-preview:last-child { margin-bottom: 0; }
+    .articulo-preview h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .articulo-preview h3 a {
+      color: #1a252f;
+      text-decoration: none;
+    }
+    .articulo-preview h3 a:hover { color: #3498db; }
+    .articulo-preview .subtitulo-post {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .articulo-preview .meta {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      color: #aaa;
+    }
+    .ver-todos {
+      display: inline-block;
+      margin-top: 28px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: #3498db;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Arch<span>Mindset</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="sobre.html">Sobre mí</a></li>
+        <li><a href="articulos.html">Artículos</a></li>
+      </ul>
+      <div class="lang-switch">
+        <span class="lang-active">🇲🇽</span>
+        <span class="lang-sep">|</span>
+        <a href="en/index.html">🇺🇸</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-content">
+    <div class="hero">
+      <img src="assets/foto.jpg" alt="José Miguel García López" class="hero-foto">
+      <div class="hero-text">
+        <h1>José Miguel García López</h1>
+        <div class="subtitulo">Software Architect · AI Systems Designer</div>
+        <p>
+          Diecisiete años diseñando sistemas que funcionan bien — no solo en el sprint de entrega.
+          Especialista en el stack Microsoft, arquitectura empresarial y el punto de encuentro
+          entre el juicio humano y la ejecución asistida por IA.
+        </p>
+        <div class="hero-links">
+          <a href="sobre.html" class="btn btn-primary">Sobre mí</a>
+          <a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://github.com/MiguelGaloMx" target="_blank" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANTHARASOFT -->
+    <section class="seccion">
+      <p class="seccion-titulo">Proyecto</p>
+      <a href="https://antharasoft.com/" target="_blank" style="text-decoration:none;">
+        <div class="antharasoft-card">
+          <div class="antharasoft-ico">⚙️</div>
+          <div>
+            <h2>Antharasoft</h2>
+            <p>
+              Cofundador de Antharasoft, una fábrica de software a la medida.
+              Construimos soluciones digitales para empresas que necesitan
+              exactamente lo que necesitan — sin plantillas, sin bloatware.
+            </p>
+            <span class="antharasoft-link">antharasoft.com →</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- ARTÍCULOS -->
+    <section class="seccion">
+      <p class="seccion-titulo">Escribo sobre software</p>
+
+      <div class="articulo-preview">
+        <h3><a href="posts/post-01-dos-dias-buscando-un-bug.html">Dos días buscando un bug. Todo por un <code style="font-size:0.9em;background:#f4f4f4;padding:1px 5px;border-radius:3px;color:#c7254e;">.ToList()</code>.</a></h3>
+        <p class="subtitulo-post">Una anécdota real, un servidor caído, y la práctica que lo habría evitado todo.</p>
+        <span class="meta">Abril 2026</span>
+      </div>
+
+      <a href="articulos.html" class="ver-todos">Ver todos los artículos →</a>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 José Miguel García López</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/MiguelGaloMx" target="_blank">GitHub</a></li>
+        <li><a href="https://archmindset.substack.com" target="_blank">Substack</a></li>
+        <li><a href="https://antharasoft.com/" target="_blank">Antharasoft</a></li>
+        <li><a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dos días buscando un bug. Todo por un .ToList(). — ArchMindset</title>
+  <meta name="description" content="Una anécdota real, un servidor caído, y la práctica que lo habría evitado todo.">
+  <meta property="og:title" content="Dos días buscando un bug. Todo por un .ToList().">
+  <meta property="og:description" content="Una anécdota real, un servidor caído, y la práctica que lo habría evitado todo.">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .post-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .post-meta {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.73rem;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #0f0f0f;
+    }
+
+    .subtitulo {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      color: #666;
+      font-weight: 400;
+      margin-bottom: 40px;
+    }
+
+    .post-body p {
+      margin: 0 0 24px 0;
+      font-size: 1rem;
+    }
+
+    .post-body hr {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 40px 0;
+    }
+
+    .post-body code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85em;
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #c7254e;
+    }
+
+    .firma-frase {
+      font-style: italic;
+      font-size: 1rem;
+      color: #333;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .firma-blog {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #888;
+      text-align: center;
+      margin: 0;
+    }
+
+    .volver {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: #3498db;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 48px;
+    }
+    .volver:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">Arch<span>Mindset</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../sobre.html">Sobre mí</a></li>
+        <li><a href="../articulos.html" class="active">Artículos</a></li>
+      </ul>
+      <div class="lang-switch">
+        <span class="lang-active">🇲🇽</span>
+        <span class="lang-sep">|</span>
+        <a href="../en/posts/post-01-two-days-chasing-a-bug.html">🇺🇸</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="post-wrap">
+    <div class="post-meta">Abril 2026</div>
+
+    <h1>Dos días buscando un bug. Todo por un <code>.ToList()</code>.</h1>
+    <p class="subtitulo">Una anécdota real, un servidor caído, y la práctica que lo habría evitado todo.</p>
+
+    <div class="post-body">
+      <p>Llevábamos dos días buscando por qué la aplicación se caía sola.</p>
+
+      <p>El patrón era claro: reiniciabas el servidor, funcionaba por horas, y de repente —sin aviso— se llenaba la memoria y tronaba. Éramos tres en el equipo. Yo llevaba la dirección del proyecto; era quien más conocía la lógica del negocio. Roger era el nuevo.</p>
+
+      <p>Yo no estaba. Los detalles exactos los he olvidado — la ciática de esos tiempos, algo con mi hijo, quizás me enteré al día siguiente. Lo que sí recuerdo con claridad es que no fui yo quien lo resolvió.</p>
+
+      <p>Joel se quedó. Conectó un debugger remoto —algo que yo no había hecho— y encontró el problema en minutos.</p>
+
+      <p>Código de Roger. Un query que cargaba los registros de fotos a memoria antes de filtrar por ID, cuando ya teníamos el ID y solo necesitábamos uno. El sistema manejaba miniaturas para la lista; los binarios completos solo para el zoom. Pero el query no sabía eso: primero traía todo, luego buscaba. Cada vez que alguien abría el formulario de visita, la tabla de fotos viajaba completa a memoria. Con unos cuantos registros bastaba para tirar el servidor.</p>
+
+      <p>Joel lo resolvió. Horas extra, no pagadas. Bueno, pagadas con pizza.</p>
+
+      <hr>
+
+      <p>Por eso me sentí culpable. Y lo era.</p>
+
+      <p>No porque Roger hubiera escrito ese código —era nuevo, estaba aprendiendo. Sino porque yo lideraba ese proyecto. Y quien lidera también es responsable de lo que produce el equipo. No como castigo: como consecuencia natural del rol.</p>
+
+      <p>Debí haber revisado su código antes de que llegara a producción. No lo hice.</p>
+
+      <p>Le sugerí a Carlos —nuestro jefe— implementar revisión por pares como práctica estándar. Lo escuchó. Pero no lo hicimos: demasiado trabajo, siempre urgente, siempre sacando código. Tampoco sabíamos bien cómo ejecutarlo — teníamos la teoría, no la práctica.</p>
+
+      <p>La práctica llegó después. Con SCRUM, con DevOps, con los pull requests. Y en otro trabajo, con otro equipo, empecé a usar los code reviews de verdad. Ahí entendí lo que había intuido años antes frente a ese servidor caído: una revisión de par habría visto ese bug en treinta segundos. Era obvio. Solo necesitaba un segundo par de ojos.</p>
+
+      <hr>
+
+      <p>Hoy esa conversación suena diferente.</p>
+
+      <p>Con Copilot, ese review que antes costaba tiempo de un colega ahora tarda segundos. No es perfecto —ningún par lo es— pero está disponible siempre, no tiene reunión a las 4 pm, y no se enoja si le preguntas lo mismo dos veces.</p>
+
+      <p>El costo del peer review bajó a casi cero.</p>
+
+      <p>Lo que no bajó es el costo de no hacerlo.</p>
+
+      <hr>
+
+      <p class="firma-frase">El par ya no cuesta. Lo que cuesta es no usarlo.</p>
+
+      <hr>
+
+      <p class="firma-blog">ArchMindset — software, equipos, y lo que aprendí cuando todo tronó.</p>
+    </div>
+
+    <a href="../articulos.html" class="volver">← Todos los artículos</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 José Miguel García López</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/MiguelGaloMx" target="_blank">GitHub</a></li>
+        <li><a href="https://archmindset.substack.com" target="_blank">Substack</a></li>
+        <li><a href="https://antharasoft.com/" target="_blank">Antharasoft</a></li>
+        <li><a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

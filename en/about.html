@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — ArchMindset</title>
+  <meta name="description" content="Software Architect with 17 years of enterprise experience. Microsoft stack, clean architecture, applied AI.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .sobre-header {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      gap: 36px;
+      align-items: flex-start;
+    }
+    .sobre-foto {
+      flex-shrink: 0;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e0e0e0;
+    }
+    .sobre-header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .sobre-header .subtitulo {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      color: #3498db;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .sobre-header p { font-size: 0.9rem; color: #555; line-height: 1.7; }
+
+    .seccion { padding: 44px 0; border-top: 1px solid #e0e0e0; }
+    .seccion-titulo {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #999;
+      margin-bottom: 24px;
+    }
+    .bio p { margin-bottom: 20px; font-size: 0.97rem; color: #333; }
+    .bio p:last-child { margin-bottom: 0; }
+
+    .exp-item { display: flex; gap: 24px; margin-bottom: 36px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-linea { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 12px; }
+    .exp-dot { width: 10px; height: 10px; border-radius: 50%; background: #3498db; flex-shrink: 0; margin-top: 6px; }
+    .exp-trail { width: 2px; flex-grow: 1; background: #e0e0e0; margin-top: 6px; }
+    .exp-fechas { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.75rem; color: #3498db; font-weight: 600; margin-bottom: 2px; }
+    .exp-rol { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.95rem; font-weight: 700; color: #1a252f; margin-bottom: 1px; }
+    .exp-empresa { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.82rem; color: #888; margin-bottom: 8px; }
+    .exp-desc { font-size: 0.88rem; color: #444; line-height: 1.65; margin-bottom: 10px; }
+
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .skill-grupo h3 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #3498db;
+      margin-bottom: 8px;
+    }
+
+    .proyecto-card { border-left: 3px solid #3498db; padding: 0 0 0 20px; margin-bottom: 28px; }
+    .proyecto-card:last-child { margin-bottom: 0; }
+    .proyecto-card h3 { font-size: 0.95rem; margin-bottom: 4px; }
+    .proyecto-card p { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.83rem; color: #555; line-height: 1.6; }
+    .proyecto-card a { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: 600; color: #3498db; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Arch<span>Mindset</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="articles.html">Articles</a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="../sobre.html">🇲🇽</a>
+        <span class="lang-sep">|</span>
+        <span class="lang-active">🇺🇸</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-content">
+
+    <div class="sobre-header">
+      <img src="../assets/foto.jpg" alt="José Miguel García López" class="sobre-foto">
+      <div>
+        <h1>José Miguel García López</h1>
+        <div class="subtitulo">Software Architect · AI Systems Designer · Guadalajara, MX</div>
+        <p>
+          Software architect with 17 years of enterprise experience on the Microsoft stack.
+          Co-founder of <a href="https://antharasoft.com/" target="_blank">Antharasoft</a>.
+          I write about software at <a href="https://archmindset.com/en/articles.html">ArchMindset</a>.
+        </p>
+      </div>
+    </div>
+
+    <section class="seccion bio">
+      <p class="seccion-titulo">Philosophy</p>
+      <p>
+        I approach software the way an architect approaches a building: every structural decision has a long-term cost,
+        and the difference between something working and working well rarely shows up on delivery day.
+      </p>
+      <p>
+        The emergence of AI-assisted development is not just a faster tool — it's a redefinition of what a single architect
+        can responsibly design and maintain. Human judgment and machine execution combine to raise the quality ceiling
+        of what is possible to build.
+      </p>
+    </section>
+
+    <section class="seccion">
+      <p class="seccion-titulo">Projects</p>
+
+      <div class="proyecto-card">
+        <h3>Antharasoft</h3>
+        <p>
+          Custom software factory. We build enterprise digital solutions without templates or bloatware —
+          from architecture design to production deployment.
+        </p>
+        <a href="https://antharasoft.com/" target="_blank">antharasoft.com →</a>
+      </div>
+
+      <div class="proyecto-card">
+        <h3>WhatsApp Customer Service Automation</h3>
+        <p>
+          Platform for an accounting firm enabling automated WhatsApp-based client interactions.
+          Processes 300+ automated and 100+ manual requests monthly, including a web scraping module
+          that retrieves fiscal documents from the government tax system automatically.
+        </p>
+      </div>
+
+      <div class="proyecto-card">
+        <h3>Custom Mini ERP</h3>
+        <p>
+          Tailored ERP for an office rental company — client management, contract administration,
+          invoicing, and resource scheduling.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <p class="seccion-titulo">Experience</p>
+
+      <div class="exp-item">
+        <div class="exp-linea"><div class="exp-dot"></div><div class="exp-trail"></div></div>
+        <div class="exp-body">
+          <div class="exp-fechas">Jul 2023 — Present</div>
+          <div class="exp-rol">Senior Software Engineer</div>
+          <div class="exp-empresa">HCLTech · Client: IGT (Gaming &amp; Casino)</div>
+          <p class="exp-desc">
+            Independently led a full product release end-to-end. Introduced .NET 8 APIs into the existing ecosystem
+            while maintaining backward compatibility with .NET Framework 4.8. Established Jenkins CI/CD pipelines
+            and Angular modules integrated with both legacy and modern backends.
+          </p>
+          <div>
+            <span class="tag">.NET 8</span><span class="tag">.NET Framework 4.8</span>
+            <span class="tag">Angular</span><span class="tag">C#</span>
+            <span class="tag">Jenkins</span><span class="tag">SQL Server</span>
+            <span class="tag">GitHub Copilot</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-linea"><div class="exp-dot"></div><div class="exp-trail"></div></div>
+        <div class="exp-body">
+          <div class="exp-fechas">2020 — Present</div>
+          <div class="exp-rol">Freelance Full-Stack Developer</div>
+          <div class="exp-empresa">Independent</div>
+          <p class="exp-desc">
+            End-to-end delivery of custom web solutions for SMBs: requirements analysis, architecture design,
+            development, database design, and deployment. Applying Clean Architecture and Repository Pattern
+            with full ownership of every decision.
+          </p>
+          <div>
+            <span class="tag">Angular</span><span class="tag">.NET Core</span>
+            <span class="tag">Entity Framework Core</span><span class="tag">WhatsApp API</span>
+            <span class="tag">Web Scraping</span><span class="tag">Clean Architecture</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-linea"><div class="exp-dot"></div><div class="exp-trail"></div></div>
+        <div class="exp-body">
+          <div class="exp-fechas">Apr 2014 — Jul 2023</div>
+          <div class="exp-rol">Senior Full-Stack .NET Developer</div>
+          <div class="exp-empresa">Almer · Client: financial services sector</div>
+          <p class="exp-desc">
+            Developed and maintained enterprise applications for a leading financial services firm.
+            Architected a large-scale supervision platform (inventory, risk control, KPI dashboards) and
+            a floor-plan audit system for automotive dealer financing.
+            Migrated legacy solutions from Web Forms to MVC and .NET Core.
+          </p>
+          <div>
+            <span class="tag">.NET Core</span><span class="tag">MVC</span>
+            <span class="tag">Web API</span><span class="tag">SSIS</span>
+            <span class="tag">Microservices</span><span class="tag">JWT</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-linea"><div class="exp-dot"></div><div class="exp-trail"></div></div>
+        <div class="exp-body">
+          <div class="exp-fechas">2011 — Apr 2014</div>
+          <div class="exp-rol">Junior Software Architect</div>
+          <div class="exp-empresa">Dawcons (Software Factory)</div>
+          <p class="exp-desc">
+            Architecture design and development leadership for clients in automotive manufacturing
+            and cash-handling equipment industries.
+          </p>
+          <div>
+            <span class="tag">ASP.NET</span><span class="tag">C#</span>
+            <span class="tag">SQL Server</span><span class="tag">Oracle 10g</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-linea"><div class="exp-dot"></div></div>
+        <div class="exp-body">
+          <div class="exp-fechas">2009 — 2011</div>
+          <div class="exp-rol">Web Developer</div>
+          <div class="exp-empresa">TAFI (Software Factory)</div>
+          <p class="exp-desc">
+            Web application development for multiple clients, including a full CRM for a construction company
+            with sales, client, document, budgeting, and property management modules.
+          </p>
+          <div>
+            <span class="tag">ASP.NET</span><span class="tag">PHP</span><span class="tag">C#</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <p class="seccion-titulo">Tech Stack</p>
+      <div class="skills-grid">
+        <div class="skill-grupo">
+          <h3>Backend</h3>
+          <span class="tag">.NET 8</span><span class="tag">.NET Core</span>
+          <span class="tag">.NET Framework 4.8</span><span class="tag">C#</span>
+          <span class="tag">Web API</span><span class="tag">Microservices</span>
+          <span class="tag">CQRS</span><span class="tag">SSIS</span>
+        </div>
+        <div class="skill-grupo">
+          <h3>Frontend</h3>
+          <span class="tag">Angular</span><span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span><span class="tag">HTML5</span>
+          <span class="tag">CSS3</span><span class="tag">Bootstrap</span>
+        </div>
+        <div class="skill-grupo">
+          <h3>Database</h3>
+          <span class="tag">SQL Server (18 yrs)</span>
+          <span class="tag">Entity Framework</span>
+          <span class="tag">Entity Core</span><span class="tag">Oracle</span>
+        </div>
+        <div class="skill-grupo">
+          <h3>DevOps &amp; AI</h3>
+          <span class="tag">Jenkins</span><span class="tag">CI/CD</span>
+          <span class="tag">Git</span><span class="tag">GitHub Copilot</span>
+          <span class="tag">AI-Assisted Dev</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 José Miguel García López</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/MiguelGaloMx" target="_blank">GitHub</a></li>
+        <li><a href="https://archmindset.substack.com" target="_blank">Substack</a></li>
+        <li><a href="https://antharasoft.com/" target="_blank">Antharasoft</a></li>
+        <li><a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
