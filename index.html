@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ArchMindset — José Miguel García López</title>
-  <meta name="description" content="Software Architect y AI Systems Designer. 17 años construyendo sistemas que duran. Cofundador de Antharasoft.">
+  <meta name="description" content="Software Architect y AI Systems Designer. 17 años construyendo sistemas que duran.">
   <meta property="og:title" content="ArchMindset — José Miguel García López">
   <meta property="og:description" content="Software Architect y AI Systems Designer. 17 años construyendo sistemas que duran.">
   <meta property="og:type" content="website">
@@ -86,40 +86,60 @@
       margin-bottom: 24px;
     }
 
-    /* ---- ANTHARASOFT ---- */
-    .antharasoft-card {
+    /* ---- ARTÍCULO DESTACADO ---- */
+    .articulo-featured {
       border: 1px solid #e0e0e0;
       border-radius: 8px;
       padding: 28px 32px;
-      display: flex;
-      gap: 28px;
-      align-items: flex-start;
+      margin-bottom: 32px;
       transition: border-color 0.2s;
     }
-    .antharasoft-card:hover { border-color: #3498db; }
-    .antharasoft-ico {
-      font-size: 2rem;
-      flex-shrink: 0;
-    }
-    .antharasoft-card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-    .antharasoft-card p {
+    .articulo-featured:hover { border-color: #7c83fd; }
+    .featured-badge {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 0.85rem;
-      color: #555;
-      line-height: 1.6;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fff;
+      background: #7c83fd;
+      padding: 3px 9px;
+      border-radius: 3px;
+      display: inline-block;
       margin-bottom: 14px;
     }
-    .antharasoft-link {
+    .articulo-featured h2 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .articulo-featured h2 a {
+      color: #1a252f;
+      text-decoration: none;
+    }
+    .articulo-featured h2 a:hover { color: #7c83fd; }
+    .featured-excerpt {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.65;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+    .featured-footer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .leer-link {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 0.82rem;
-      color: #3498db;
+      color: #7c83fd;
       font-weight: 600;
       text-decoration: none;
     }
-    .antharasoft-link:hover { text-decoration: underline; }
+    .leer-link:hover { text-decoration: underline; }
 
     /* ---- ARTÍCULOS ---- */
     .articulo-preview {
@@ -134,7 +154,7 @@
       color: #1a252f;
       text-decoration: none;
     }
-    .articulo-preview h3 a:hover { color: #3498db; }
+    .articulo-preview h3 a:hover { color: #7c83fd; }
     .articulo-preview .subtitulo-post {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 0.85rem;
@@ -155,13 +175,12 @@
       font-weight: 600;
     }
   </style>
-</head>
 <body>
 
   <!-- NAV -->
   <nav>
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Arch<span>Mindset</span></a>
+      <a href="index.html" class="nav-logo"><img src="assets/logo-archmindset-nav.svg" alt="ArchMindset"></a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Inicio</a></li>
         <li><a href="sobre.html">Sobre mí</a></li>
@@ -195,28 +214,34 @@
       </div>
     </div>
 
-    <!-- ANTHARASOFT -->
-    <section class="seccion">
-      <p class="seccion-titulo">Proyecto</p>
-      <a href="https://antharasoft.com/" target="_blank" style="text-decoration:none;">
-        <div class="antharasoft-card">
-          <div class="antharasoft-ico">⚙️</div>
-          <div>
-            <h2>Antharasoft</h2>
-            <p>
-              Cofundador de Antharasoft, una fábrica de software a la medida.
-              Construimos soluciones digitales para empresas que necesitan
-              exactamente lo que necesitan — sin plantillas, sin bloatware.
-            </p>
-            <span class="antharasoft-link">antharasoft.com →</span>
-          </div>
-        </div>
-      </a>
-    </section>
-
     <!-- ARTÍCULOS -->
     <section class="seccion">
-      <p class="seccion-titulo">Escribo sobre software</p>
+      <p class="seccion-titulo">Último artículo</p>
+
+      <div class="articulo-featured">
+        <span class="featured-badge">Nuevo</span>
+        <h2><a href="posts/post-04-programar-siempre-fue-hablar-con-una-maquina.html">Programar siempre fue hablar con una máquina. Solo cambió el idioma.</a></h2>
+        <p class="subtitulo-post">Y eso cambia más de lo que parece —y menos de lo que temes.</p>
+        <p class="featured-excerpt">Cuando escribiste tu primera línea de código, ya estabas haciendo lo mismo que hoy al escribirle a un modelo de IA. Solo que el idioma era más difícil. Setenta años moviéndose en la misma dirección: cerrar la brecha entre cómo piensas y cómo le dices a la máquina lo que quieres. El vibe coding no es una moda. Es la conclusión lógica de ese recorrido.</p>
+        <div class="featured-footer">
+          <span class="meta">Junio 2026</span>
+          <a href="posts/post-04-programar-siempre-fue-hablar-con-una-maquina.html" class="leer-link">Leer el artículo →</a>
+        </div>
+      </div>
+
+      <p class="seccion-titulo">Anteriores</p>
+
+      <div class="articulo-preview">
+        <h3><a href="posts/post-03-tech-lead-vs-arquitecto.html">Tech Lead o Arquitecto: la confusión que me costó una entrevista</a></h3>
+        <p class="subtitulo-post">Los dos roles se tocan pero no son lo mismo.</p>
+        <span class="meta">Mayo 2026</span>
+      </div>
+
+      <div class="articulo-preview">
+        <h3><a href="posts/post-02-conocete-antes-de-programar.html">Conócete antes de programar</a></h3>
+        <p class="subtitulo-post">La ventaja que nadie te dice que tienes.</p>
+        <span class="meta">Mayo 2026</span>
+      </div>
 
       <div class="articulo-preview">
         <h3><a href="posts/post-01-dos-dias-buscando-un-bug.html">Dos días buscando un bug. Todo por un <code style="font-size:0.9em;background:#f4f4f4;padding:1px 5px;border-radius:3px;color:#c7254e;">.ToList()</code>.</a></h3>
@@ -236,7 +261,6 @@
       <ul class="footer-links">
         <li><a href="https://github.com/MiguelGaloMx" target="_blank">GitHub</a></li>
         <li><a href="https://archmindset.substack.com" target="_blank">Substack</a></li>
-        <li><a href="https://antharasoft.com/" target="_blank">Antharasoft</a></li>
         <li><a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank">LinkedIn</a></li>
       </ul>
     </div>

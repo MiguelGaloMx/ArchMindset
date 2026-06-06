@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ArchMindset — José Miguel García López</title>
-  <meta name="description" content="Software Architect and AI Systems Designer. 17 years building systems that last. Co-founder of Antharasoft.">
+  <meta name="description" content="Software Architect and AI Systems Designer. 17 years building systems that last.">
   <meta property="og:title" content="ArchMindset — José Miguel García López">
   <meta property="og:description" content="Software Architect and AI Systems Designer. 17 years building systems that last.">
   <meta property="og:type" content="website">
@@ -78,33 +78,57 @@
       margin-bottom: 24px;
     }
 
-    .antharasoft-card {
+    /* ---- ARTICLE FEATURED ---- */
+    .articulo-featured {
       border: 1px solid #e0e0e0;
       border-radius: 8px;
       padding: 28px 32px;
-      display: flex;
-      gap: 28px;
-      align-items: flex-start;
+      margin-bottom: 32px;
       transition: border-color 0.2s;
     }
-    .antharasoft-card:hover { border-color: #3498db; }
-    .antharasoft-ico { font-size: 2rem; flex-shrink: 0; }
-    .antharasoft-card h2 { font-size: 1.05rem; margin-bottom: 6px; }
-    .antharasoft-card p {
+    .articulo-featured:hover { border-color: #7c83fd; }
+    .featured-badge {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 0.85rem;
-      color: #555;
-      line-height: 1.6;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fff;
+      background: #7c83fd;
+      padding: 3px 9px;
+      border-radius: 3px;
+      display: inline-block;
       margin-bottom: 14px;
     }
-    .antharasoft-link {
+    .articulo-featured h2 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .articulo-featured h2 a { color: #1a252f; text-decoration: none; }
+    .articulo-featured h2 a:hover { color: #7c83fd; }
+    .featured-excerpt {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.65;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+    .featured-footer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .leer-link {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 0.82rem;
-      color: #3498db;
+      color: #7c83fd;
       font-weight: 600;
       text-decoration: none;
     }
-    .antharasoft-link:hover { text-decoration: underline; }
+    .leer-link:hover { text-decoration: underline; }
 
     .articulo-preview { margin-bottom: 36px; }
     .articulo-preview:last-child { margin-bottom: 0; }
@@ -131,12 +155,13 @@
       font-weight: 600;
     }
   </style>
+
 </head>
 <body>
 
   <nav>
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Arch<span>Mindset</span></a>
+      <a href="index.html" class="nav-logo"><img src="../assets/logo-archmindset-nav.svg" alt="ArchMindset"></a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -170,25 +195,32 @@
     </div>
 
     <section class="seccion">
-      <p class="seccion-titulo">Project</p>
-      <a href="https://antharasoft.com/" target="_blank" style="text-decoration:none;">
-        <div class="antharasoft-card">
-          <div class="antharasoft-ico">⚙️</div>
-          <div>
-            <h2>Antharasoft</h2>
-            <p>
-              Co-founder of Antharasoft, a custom software factory.
-              We build digital solutions for companies that need exactly what they need —
-              no templates, no bloatware.
-            </p>
-            <span class="antharasoft-link">antharasoft.com →</span>
-          </div>
-        </div>
-      </a>
-    </section>
+      <p class="seccion-titulo">Latest article</p>
 
-    <section class="seccion">
-      <p class="seccion-titulo">I write about software</p>
+      <div class="articulo-featured">
+        <span class="featured-badge">New</span>
+        <h2><a href="posts/post-04-programming-always-meant-talking-to-a-machine.html">Programming always meant talking to a machine. Only the language changed.</a></h2>
+        <p class="subtitulo-post">And that changes more than you think — and less than you fear.</p>
+        <p class="featured-excerpt">When you wrote your first line of code, you were already doing the same thing you do today when you write to an AI model. The language was just harder. Seventy years moving in the same direction: closing the gap between how you think and how you tell a machine what you want. Vibe coding isn't a trend. It's the logical conclusion of that journey.</p>
+        <div class="featured-footer">
+          <span class="meta">June 2026</span>
+          <a href="posts/post-04-programming-always-meant-talking-to-a-machine.html" class="leer-link">Read the article →</a>
+        </div>
+      </div>
+
+      <p class="seccion-titulo">Previous</p>
+
+      <div class="articulo-preview">
+        <h3><a href="posts/post-03-tech-lead-vs-architect.html">Tech Lead or Architect: the confusion that cost me an interview</a></h3>
+        <p class="subtitulo-post">The two roles overlap but they're not the same.</p>
+        <span class="meta">May 2026</span>
+      </div>
+
+      <div class="articulo-preview">
+        <h3><a href="posts/post-02-know-yourself-before-you-code.html">Know yourself before you code</a></h3>
+        <p class="subtitulo-post">The advantage nobody tells you that you have.</p>
+        <span class="meta">May 2026</span>
+      </div>
 
       <div class="articulo-preview">
         <h3><a href="posts/post-01-two-days-chasing-a-bug.html">Two days chasing a bug. All because of a <code style="font-size:0.9em;background:#f4f4f4;padding:1px 5px;border-radius:3px;color:#c7254e;">.ToList()</code>.</a></h3>
@@ -206,7 +238,6 @@
       <ul class="footer-links">
         <li><a href="https://github.com/MiguelGaloMx" target="_blank">GitHub</a></li>
         <li><a href="https://archmindset.substack.com" target="_blank">Substack</a></li>
-        <li><a href="https://antharasoft.com/" target="_blank">Antharasoft</a></li>
         <li><a href="https://www.linkedin.com/in/jose-miguel-garcia-535b864a/" target="_blank">LinkedIn</a></li>
       </ul>
     </div>
